@@ -93,15 +93,24 @@ const App = () => {
     ]);
 
     const handleAddFighter = (fighterObj) => {
-        // spread current team array and fighter object into a new array
-        const newTeamArray = [...team, fighterObj];
-        // call state setter function with this new array
-        setTeam(newTeamArray);
+        const fighterPrice = fighterObj.price;
+        const enoughMoney = money - fighterPrice >= 0 ? true : false;
+        
+        if (enoughMoney) {
+            handleMoney(fighterPrice)
 
-        // filter new teammate out of zombieFighters array into a new temp array
-        const newFighterArray = zombieFighters.filter(fighter => fighter.id !== fighterObj.id);
-        // call state setter function with this new array
-        setZombieFighters(newFighterArray);
+            // spread current team array and fighter object into a new array
+            const newTeamArray = [...team, fighterObj];
+            // call state setter function with this new array
+            setTeam(newTeamArray);
+
+            // filter new teammate out of zombieFighters array into a new temp array
+            const newFighterArray = zombieFighters.filter(fighter => fighter.id !== fighterObj.id);
+            // call state setter function with this new array
+            setZombieFighters(newFighterArray);
+        } else {
+            console.log(`Not enough money`);
+        }
     };
 
     const displayTeam = team.map(
@@ -116,6 +125,10 @@ const App = () => {
             </li>
         )
     );
+
+    const handleMoney = (fighterPrice) => {
+        setMoney(money - fighterPrice);
+    };
 
     return (
         <>

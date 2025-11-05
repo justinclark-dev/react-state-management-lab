@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './App.css'
+import './App.css';
 
 // src/App.jsx
 
@@ -92,23 +92,56 @@ const App = () => {
         },
     ]);
 
+    const handleAddFighter = (fighterObj) => {
+        // spread current team array and fighter object into a new array
+        const newTeamArray = [...team, fighterObj];
+        // call state setter function with this new array
+        setTeam(newTeamArray);
+
+        // filter new teammate out of zombieFighters array into a new temp array
+        const newFighterArray = zombieFighters.filter(fighter => fighter.id !== fighterObj.id);
+        // call state setter function with this new array
+        setZombieFighters(newFighterArray);
+    };
+
+    const displayTeam = team.map(
+        (fighter, id) => (
+            <li key={id}>
+                <img src={fighter.img} alt={`${fighter.name} image`} />
+                <p><strong>{fighter.name}</strong></p>
+                <p>Price: {fighter.price}</p>
+                <p>Strength: {fighter.strength}</p>
+                <p>Agility: {fighter.agility}</p>
+                <button onClick={() => handleAddFighter(fighter)}>Add</button>
+            </li>
+        )
+    );
+
     return (
         <>
-            <h1>Hello world!</h1>
+            <h1>Zombi Fighters</h1>
+            <h2>Money: {money}</h2>
+            <h2>Team Strength: {}</h2>
+            <h2>Team Agility: {}</h2>
+            <h2>Team:</h2>
             <ul>
-            {zombieFighters.map((fighter, id) => (
-                <li>
-                    <img src={fighter.img} alt={`${fighter.name} image`} />
-                    <p><strong>{fighter.name}</strong></p>
-                    <p>Price: {fighter.price}</p>
-                    <p>Strength: {fighter.strength}</p>
-                    <p>Agility: {fighter.agility}</p>
-                    <button>Add</button>
-                </li>
-            ))}
+                { team.length > 0 ? displayTeam : `Pick some team members` }
+            </ul>
+            <h2>Zombie Fighters:</h2>
+            <ul>
+                {zombieFighters.map((fighter, id) => (
+                    <li key={id}>
+                        <img src={fighter.img} alt={`${fighter.name} image`} />
+                        <p><strong>{fighter.name}</strong></p>
+                        <p>Price: {fighter.price}</p>
+                        <p>Strength: {fighter.strength}</p>
+                        <p>Agility: {fighter.agility}</p>
+                        <button onClick={() => handleAddFighter(fighter)}>Add</button>
+                    </li>
+                ))}
             </ul>
         </>
     );
 }
 
-export default App
+export default App;
